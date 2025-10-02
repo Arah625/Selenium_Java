@@ -1,16 +1,16 @@
 package reports;
 
-import Setup.BaseTest;
 import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.Status;
 import com.aventstack.extentreports.markuputils.ExtentColor;
 import com.aventstack.extentreports.markuputils.MarkupHelper;
-import lh.juicecompany.Logger.InfoMessage;
+import lh.juicecompany.logger.InfoMessage;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.testng.ITestContext;
 import org.testng.ITestListener;
 import org.testng.ITestResult;
+import setup.BaseTest;
 
 public class TestListener extends BaseTest implements ITestListener {
 

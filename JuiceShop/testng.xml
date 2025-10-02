@@ -18,12 +18,12 @@
         </groups>
         <!--        groups = normal, high, critical, repeatable-->
         <classes>
-            <!--            <class name="Tests.Account.LoginToAccount">-->
-            <!--            <class name="Tests.PreparationScripts.AccountCreationInit">-->
-            <class name="Tests.Account.SignUp">
+            <!--            <class name="test.account.LoginToAccount">-->
+            <!--            <class name="test.preparationscript.AccountCreationInit">-->
+            <class name="test.account.LoginToAccount">
                 <methods>
                     <!--                    <include name="createRandomAccount"></include>-->
-                    <include name="checkPasswordMissingDigitValidation"></include>
+                    <include name="checkFieldAlertsForNullValues"></include>
                 </methods>
             </class>
         </classes>

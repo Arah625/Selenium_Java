@@ -1,8 +1,14 @@
-package lh.juicecompany.Ansi.Colors;
+package lh.juicecompany.ansi.colors;
 
-import lh.juicecompany.Ansi.AnsiCode;
-import lh.juicecompany.Ansi.Style.AnsiStyle;
+import lh.juicecompany.ansi.AnsiCode;
+import lh.juicecompany.ansi.style.AnsiStyle;
 
+/**
+ * Enumerates a palette of ANSI color codes for text and background styling in console applications.
+ * This palette includes standard, bold, underlined, and bright variations of basic colors, as well as combinations
+ * of bold and underlined styles. It leverages the {@link AnsiColorGenerator} to generate the necessary ANSI codes
+ * and provides methods to apply these color styles to text.
+ */
 public enum AnsiColorPalette implements AnsiCode {
     BLACK(AnsiColorGenerator.getStandardColor(0)),
     RED(AnsiColorGenerator.getStandardColor(1)),
@@ -76,27 +82,51 @@ public enum AnsiColorPalette implements AnsiCode {
     CYAN_BACKGROUND_BRIGHT(AnsiColorGenerator.getBackgroundColor(14)),
     WHITE_BACKGROUND_BRIGHT(AnsiColorGenerator.getBackgroundColor(15));
 
-    private String colorCode;
-
+    private final String colorCode;
 
     AnsiColorPalette(String colorCode) {
         this.colorCode = colorCode;
     }
 
+    /**
+     * Applies both text and background color to a given string.
+     *
+     * @param text            The text to colorize.
+     * @param textColor       The text color.
+     * @param backgroundColor The background color.
+     * @return The colorized text string.
+     */
     public static String applyColor(String text, AnsiColorPalette textColor, AnsiColorPalette backgroundColor) {
         return textColor.apply(backgroundColor.apply(text));
     }
 
+    /**
+     * Applies text color to a given string.
+     *
+     * @param text      The text to colorize.
+     * @param textColor The text color.
+     * @return The colorized text string.
+     */
     public static String applyColor(String text, AnsiColorPalette textColor) {
         return textColor.apply(text);
     }
 
+    /**
+     * Gets the ANSI color code associated with this palette entry.
+     *
+     * @return The ANSI color code as a string.
+     */
     public String getColor() {
         return colorCode;
     }
 
+    /**
+     * Applies this palette's color to a given string, and resets the color at the end of the string.
+     *
+     * @param text The text to colorize.
+     * @return The colorized text string with this palette's color.
+     */
     public String apply(String text) {
         return colorCode + text + AnsiCode.RESET;
     }
-
 }

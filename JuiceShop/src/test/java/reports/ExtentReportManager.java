@@ -2,8 +2,8 @@ package reports;
 
 import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.reporter.ExtentSparkReporter;
-import lh.juicecompany.Project.ProjectInformation;
-import lh.juicecompany.System.SystemProperties;
+import lh.juicecompany.project.ProjectInformation;
+import lh.juicecompany.system.SystemProperties;
 import org.testng.ITestContext;
 
 import java.io.File;

@@ -2,8 +2,8 @@ package reports;
 
 import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.Status;
-import lh.juicecompany.Logger.InfoMessage;
-import lh.juicecompany.PageUtilities.WebDriverSetup;
+import lh.juicecompany.logger.InfoMessage;
+import lh.juicecompany.pageutility.WebDriverSetup;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
